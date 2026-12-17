@@ -19,9 +19,11 @@ Two tiers share one slot-by-slot view of the bonding curves:
   0.20 SOL, so orders stay under the 1%-of-real-reserves cap even after the
   two-slot fill delay.
 - **Scout tier** — looser momentum filters at 0.012 SOL per trade, keeping
-  the round-trip count healthy while reserving a slot for breakouts.
+  the round-trip count healthy while reserving a slot for breakouts. Scouts
+  stop once 28 distinct coins have completed a round trip, so the bot does
+  not keep paying scout fees after the guardrail is comfortably met.
 
-Exits are take-profit (+25% / +15%), stop-loss (-8% / -20%), a trailing stop
+Exits are take-profit (+15% / +15%), stop-loss (-12% / -20%), a trailing stop
 after a +10% run (breakout tier), flow reversal, inactivity, and a max hold.
 Sell orders are sized so their gross value stays under the reserve cap,
 because oversized orders are rejected whole rather than capped.
@@ -31,6 +33,6 @@ and no reads outside stdin. Identical input produces byte-identical orders.
 
 ## Local result
 
-Dev window, `grade-local --driver process`: net PnL **+0.312 SOL**,
-132 round trips over 105 coins, max drawdown 1.77%, guardrails met,
+Dev window, `grade-local --driver process`: net PnL **+0.504 SOL**,
+57 round trips over 44 coins, max drawdown 0.80%, guardrails met,
 two executions reproduced byte for byte.
